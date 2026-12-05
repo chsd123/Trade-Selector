@@ -1,4 +1,4 @@
-﻿# # trade-selector
+﻿# # Trade-Selector
 
 An automated B2B sourcing, contact enrichment, deterministic scoring, and client-product matching pipeline built with Python, Pandas, DuckDuckGo Search (`ddgs`), and OpenAI-compatible LLM extraction. Designed for cross-border B2B hardware trading workflows, the system separates low-token web discovery from zero-token deterministic ranking and stores all records locally in structured CSV files.
 
