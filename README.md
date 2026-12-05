@@ -138,3 +138,4 @@ Switch default product verticals, target markets, required certifications, and I
   "key_certifications": ["SIRIM", "IMDA", "ST", "CE", "FCC", "RoHS"],
   "id_prefix": "HK-B2B-2026",
   "client_id_prefix": "CL-2026"
+ }
