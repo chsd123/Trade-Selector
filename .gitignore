@@ -1,0 +1,23 @@
+﻿# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Local environment variables & API secrets
+.env
+.env.*
+
+# Generated pipeline outputs (keep folder structure via .gitkeep)
+output/*.csv
+output/*.xlsx
+!output/.gitkeep
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

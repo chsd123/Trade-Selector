@@ -1,0 +1,11 @@
+{
+  "category_name": "Commercial EV Chargers",
+  "product_focus": "22kW Type 2 OCPP 1.6J AC EV charger manufacturer China FOB MOQ IEC 61851",
+  "client_focus": "EV charger installation commercial Sdn Bhd Malaysia Singapore contact us email WhatsApp",
+  "default_regions": ["Malaysia", "Singapore", "Thailand", "Indonesia"],
+  "priority_hubs": ["Malaysia", "Singapore"],
+  "default_certifications": ["CE", "RoHS", "IEC 61851"],
+  "key_certifications": ["SIRIM", "IMDA", "ST", "IEC 61851", "CE", "RoHS"],
+  "id_prefix": "HK-B2B-2026",
+  "client_id_prefix": "CL-2026"
+}
