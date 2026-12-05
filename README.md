@@ -1,6 +1,6 @@
-﻿# Trade-Selector
+﻿# # trade-selector
 
-An automated B2B sourcing, contact enrichment, deterministic scoring, and client?roduct matching pipeline built with Python, Pandas, DuckDuckGo Search (`ddgs`), and OpenAI-compatible LLM extraction. Designed for cross-border B2B hardware trading workflows, the system separates low-token web discovery from zero-token deterministic ranking and stores all records locally in structured CSV files.
+An automated B2B sourcing, contact enrichment, deterministic scoring, and client-product matching pipeline built with Python, Pandas, DuckDuckGo Search (`ddgs`), and OpenAI-compatible LLM extraction. Designed for cross-border B2B hardware trading workflows, the system separates low-token web discovery from zero-token deterministic ranking and stores all records locally in structured CSV files.
 
 ---
 
@@ -16,35 +16,35 @@ The workflow runs in four modular stages:
    * Crawls verified supplier and buyer homepages alongside `/contact` and `/contact-us` paths without using LLM tokens.
    * Extracts public email addresses and normalizes regional phone/WhatsApp links into clean E.164 format (`+60`, `+65`, `+852`, `+86`).
 3. **Deterministic Standalone Scoring (`src/scorer.py`)**
-   * Evaluates and ranks products and buyer leads independently on a `0??00` scale using deterministic rules (0 API tokens).
-4. **Pairwise Client?roduct Matching (`src/matcher.py`, `src/score_engine.py`)**
-   * Ranks the top-$N$ compatible products for every buyer based on category alignment, budget utilization, order quantity vs. MOQ, destination country, and regulatory certifications.
+   * Evaluates and ranks products and buyer leads independently on a `0-100` scale using deterministic rules (0 API tokens).
+4. **Pairwise Client-Product Matching (`src/matcher.py`, `src/score_engine.py`)**
+   * Ranks the top-N compatible products for every buyer based on category alignment, budget utilization, order quantity vs. MOQ, destination country, and regulatory certifications.
 
 ---
 
 ## Project Structure
 
 ```text
-Trade-Selector/
-??? data/
-??  ??? products.csv            # Local supplier & product catalog (verified + candidate leads)
-??  ??? clients.csv             # Local B2B buyer & contractor leads
-??? output/
-??  ??? scored_products.csv     # Standalone product viability rankings (0??00)
-??  ??? scored_clients.csv      # Standalone buyer lead rankings (0??00)
-??  ??? matched_results.csv     # Top-N product recommendations per client
-??? src/
-??  ??? __init__.py
-??  ??? ai_sourcer.py           # Live search, HTML excerpting, URL validation & CSV ingestion
-??  ??? matcher.py              # Pairwise client-product ranking engine
-??  ??? score_engine.py         # Core pairwise scoring logic
-??  ??? scorer.py               # Standalone deterministic product & client scorers
-??  ??? test_api.py             # API connectivity smoke test
-??? config.json                 # Niche-agnostic search prompts, target regions & cert rules
-??? enrich_contacts.py          # Zero-token email & WhatsApp scraper
-??? main.py                     # Unified CLI entry point
-??? requirements.txt            # Python dependencies
-??? README.md
+trade-selector/
+|-- data/
+|   |-- products.csv            # Local supplier & product catalog (verified + candidate leads)
+|   +-- clients.csv             # Local B2B buyer & contractor leads
+|-- output/
+|   |-- scored_products.csv     # Standalone product viability rankings (0-100)
+|   |-- scored_clients.csv      # Standalone buyer lead rankings (0-100)
+|   +-- matched_results.csv     # Top-N product recommendations per client
+|-- src/
+|   |-- __init__.py
+|   |-- ai_sourcer.py           # Live search, HTML excerpting, URL validation & CSV ingestion
+|   |-- matcher.py              # Pairwise client-product ranking engine
+|   |-- score_engine.py         # Core pairwise scoring logic
+|   |-- scorer.py               # Standalone deterministic product & client scorers
+|   +-- test_api.py             # API connectivity smoke test
+|-- config.json                 # Niche-agnostic search prompts, target regions & cert rules
+|-- enrich_contacts.py          # Zero-token email & WhatsApp scraper
+|-- main.py                     # Unified CLI entry point
+|-- requirements.txt            # Python dependencies
++-- README.md
 ```
 
 ---
@@ -138,12 +138,3 @@ Switch default product verticals, target markets, required certifications, and I
   "key_certifications": ["SIRIM", "IMDA", "ST", "CE", "FCC", "RoHS"],
   "id_prefix": "HK-B2B-2026",
   "client_id_prefix": "CL-2026"
-}
-```
-
----
-
-## Data Verification Workflow
-
-* Newly sourced records are written with `verified=false` to distinguish AI-extracted candidates from confirmed commercial quotes.
-* Once a supplier confirms tiered FOB pricing, MOQ, and compliance certificates?r a buyer confirms project volume and budget?pdate the corresponding row in `data/products.csv` or `data/clients.csv`, set `verified` to `true`, and run `python main.py --top 3` to re-rank offline.
